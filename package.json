@@ -1,0 +1,21 @@
+{
+  "name": "tripplan-app",
+  "version": "1.0.0",
+  "description": "Aplicativo de Planejamento de Viagens - Protótipo para validação de hipóteses",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server --port=3000",
+    "build": "echo 'Projeto estático - sem build necessário'"
+  },
+  "keywords": [
+    "travel",
+    "planning",
+    "trip",
+    "viagem",
+    "planejamento"
+  ],
+  "author": "TripPlan Team",
+  "license": "MIT",
+  "devDependencies": {}
+}

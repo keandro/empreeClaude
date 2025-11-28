@@ -1,0 +1,11 @@
+{
+    "name": "TripPlan",
+    "short_name": "TripPlan",
+    "description": "Aplicativo de Planejamento de Viagens Colaborativo",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#4F46E5",
+    "orientation": "portrait-primary",
+    "icons": []
+}

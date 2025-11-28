@@ -1,0 +1,576 @@
+/* =====================================================
+   DASHBOARD - TripPlan
+   Visão consolidada de viagem (Hipótese 4)
+   ===================================================== */
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-6);
+}
+
+.page-header-content h1 {
+    margin-bottom: var(--spacing-2);
+}
+
+.page-header-content p {
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.page-header-actions {
+    display: flex;
+    gap: var(--spacing-3);
+}
+
+/* ========== STATS GRID ========== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-5);
+    margin-bottom: var(--spacing-6);
+}
+
+.stat-card {
+    background: white;
+    padding: var(--spacing-5);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-3);
+}
+
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xl);
+}
+
+.stat-card-icon.flights {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--color-flight);
+}
+
+.stat-card-icon.hotels {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--color-hotel);
+}
+
+.stat-card-icon.activities {
+    background-color: rgba(236, 72, 153, 0.1);
+    color: var(--color-activity);
+}
+
+.stat-card-icon.days {
+    background-color: rgba(20, 184, 166, 0.1);
+    color: var(--secondary-500);
+}
+
+.stat-card-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--gray-900);
+    line-height: 1;
+}
+
+.stat-card-label {
+    font-size: var(--font-size-sm);
+    color: var(--gray-500);
+    margin-top: var(--spacing-1);
+}
+
+.stat-card-trend {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    margin-top: var(--spacing-2);
+}
+
+.stat-card-trend.up {
+    color: var(--success-600);
+}
+
+.stat-card-trend.down {
+    color: var(--error-600);
+}
+
+/* ========== DASHBOARD GRID ========== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-6);
+}
+
+/* ========== CURRENT TRIP CARD ========== */
+.current-trip-card {
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+    color: white;
+    border-radius: var(--border-radius-2xl);
+    padding: var(--spacing-6);
+    position: relative;
+    overflow: hidden;
+}
+
+.current-trip-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.trip-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-5);
+    position: relative;
+    z-index: 1;
+}
+
+.trip-destination {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-1);
+}
+
+.trip-dates {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+}
+
+.trip-status-badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.trip-quick-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-5);
+    position: relative;
+    z-index: 1;
+}
+
+.quick-info-item {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-4);
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+}
+
+.quick-info-item i {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-2);
+    display: block;
+}
+
+.quick-info-value {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    display: block;
+}
+
+.quick-info-label {
+    font-size: var(--font-size-xs);
+    opacity: 0.8;
+}
+
+.trip-progress {
+    position: relative;
+    z-index: 1;
+}
+
+.trip-progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-2);
+}
+
+.trip-progress-bar {
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+}
+
+.trip-progress-fill {
+    height: 100%;
+    background-color: white;
+    border-radius: var(--border-radius-full);
+    transition: width var(--transition-slow);
+}
+
+/* ========== UPCOMING RESERVATIONS ========== */
+.upcoming-section {
+    margin-top: var(--spacing-6);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-4);
+}
+
+.section-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+}
+
+.section-link {
+    font-size: var(--font-size-sm);
+    color: var(--primary-600);
+    font-weight: var(--font-weight-medium);
+}
+
+.reservation-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.reservation-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-4);
+    background-color: white;
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+}
+
+.reservation-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+}
+
+.reservation-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+}
+
+.reservation-icon.flight {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--color-flight);
+}
+
+.reservation-icon.hotel {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--color-hotel);
+}
+
+.reservation-icon.activity {
+    background-color: rgba(236, 72, 153, 0.1);
+    color: var(--color-activity);
+}
+
+.reservation-icon.restaurant {
+    background-color: rgba(249, 115, 22, 0.1);
+    color: var(--color-restaurant);
+}
+
+.reservation-icon.transport {
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--color-transport);
+}
+
+.reservation-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.reservation-title {
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.reservation-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    font-size: var(--font-size-sm);
+    color: var(--gray-500);
+}
+
+.reservation-info span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.reservation-time {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.reservation-date {
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-900);
+    font-size: var(--font-size-sm);
+}
+
+.reservation-hour {
+    font-size: var(--font-size-xs);
+    color: var(--gray-500);
+}
+
+/* ========== SIDEBAR WIDGETS ========== */
+.dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+}
+
+/* Weather Widget */
+.weather-widget {
+    background: linear-gradient(135deg, var(--secondary-500), var(--secondary-700));
+    color: white;
+    padding: var(--spacing-5);
+    border-radius: var(--border-radius-xl);
+}
+
+.weather-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-4);
+}
+
+.weather-location {
+    font-weight: var(--font-weight-semibold);
+}
+
+.weather-date {
+    font-size: var(--font-size-xs);
+    opacity: 0.8;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+}
+
+.weather-icon {
+    font-size: 3rem;
+}
+
+.weather-temp {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.weather-desc {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-3);
+    padding-top: var(--spacing-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.weather-detail {
+    text-align: center;
+}
+
+.weather-detail-value {
+    font-weight: var(--font-weight-semibold);
+    display: block;
+}
+
+.weather-detail-label {
+    font-size: var(--font-size-xs);
+    opacity: 0.8;
+}
+
+/* Group Members Widget */
+.group-widget {
+    background-color: white;
+    padding: var(--spacing-5);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.group-widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-4);
+}
+
+.group-widget-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+}
+
+.group-members-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.group-member {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.member-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+}
+
+.member-info {
+    flex: 1;
+}
+
+.member-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-900);
+}
+
+.member-role {
+    font-size: var(--font-size-xs);
+    color: var(--gray-500);
+}
+
+.member-status {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--border-radius-full);
+}
+
+.member-status.online {
+    background-color: var(--success-500);
+}
+
+.member-status.offline {
+    background-color: var(--gray-300);
+}
+
+/* Quick Actions Widget */
+.quick-actions-widget {
+    background-color: white;
+    padding: var(--spacing-5);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.quick-actions-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-4);
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-3);
+}
+
+.quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-4);
+    background-color: var(--gray-50);
+    border-radius: var(--border-radius-lg);
+    transition: all var(--transition-fast);
+}
+
+.quick-action-btn:hover {
+    background-color: var(--primary-50);
+    color: var(--primary-600);
+}
+
+.quick-action-btn i {
+    font-size: var(--font-size-lg);
+}
+
+.quick-action-btn span {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .trip-quick-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        gap: var(--spacing-4);
+    }
+    
+    .page-header-actions {
+        width: 100%;
+    }
+    
+    .page-header-actions .btn {
+        flex: 1;
+    }
+}

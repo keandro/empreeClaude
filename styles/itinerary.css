@@ -1,0 +1,512 @@
+/* =====================================================
+   ITINERARY PAGE - TripPlan
+   Estilos para página de roteiros
+   ===================================================== */
+
+/* ========== FILTROS ========== */
+.itinerary-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-6);
+    margin-bottom: var(--spacing-8);
+    padding: var(--spacing-4);
+    background-color: white;
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    gap: var(--spacing-2);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-600);
+    background-color: var(--gray-100);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background-color: var(--gray-200);
+    color: var(--gray-800);
+}
+
+.filter-btn.active {
+    background-color: var(--primary-600);
+    color: white;
+}
+
+.search-box {
+    position: relative;
+    min-width: 250px;
+}
+
+.search-box i {
+    position: absolute;
+    left: var(--spacing-4);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+}
+
+.search-box input {
+    padding-left: var(--spacing-10);
+    height: 44px;
+}
+
+/* ========== GRID DE ROTEIROS ========== */
+.itinerary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--spacing-8);
+}
+
+/* ========== CARD DE ROTEIRO ========== */
+.itinerary-card {
+    background-color: white;
+    border-radius: var(--border-radius-2xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+}
+
+.itinerary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+.itinerary-card-header {
+    position: relative;
+    height: 140px;
+    background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.itinerary-card-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.itinerary-image {
+    font-size: 4rem;
+    z-index: 1;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.itinerary-type {
+    position: absolute;
+    top: var(--spacing-3);
+    right: var(--spacing-3);
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--gray-700);
+    z-index: 1;
+}
+
+.itinerary-type.romantic { color: var(--error-600); }
+.itinerary-type.adventure { color: var(--warning-600); }
+.itinerary-type.beach { color: var(--secondary-600); }
+.itinerary-type.culture { color: var(--primary-600); }
+.itinerary-type.gastronomy { color: var(--warning-700); }
+
+.itinerary-card-body {
+    padding: var(--spacing-6);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.itinerary-name {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--gray-900);
+    margin: 0;
+    line-height: var(--line-height-tight);
+}
+
+.itinerary-destination {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--gray-500);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+.itinerary-destination i {
+    color: var(--error-500);
+}
+
+.itinerary-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    margin-top: auto;
+    padding-top: var(--spacing-3);
+    border-top: 1px solid var(--gray-100);
+}
+
+.itinerary-duration,
+.itinerary-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+}
+
+.itinerary-rating i {
+    color: var(--warning-500);
+}
+
+.itinerary-card-footer {
+    display: flex;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4) var(--spacing-6);
+    background-color: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+}
+
+.itinerary-card-footer .btn {
+    flex: 1;
+}
+
+/* ========== MODAL DETALHES ========== */
+.itinerary-details {
+    padding: var(--spacing-2);
+}
+
+.itinerary-details-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-5);
+    padding: var(--spacing-5);
+    background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+    border-radius: var(--border-radius-xl);
+    margin-bottom: var(--spacing-6);
+}
+
+.itinerary-emoji {
+    font-size: 3.5rem;
+}
+
+.itinerary-details-info h3 {
+    font-size: var(--font-size-xl);
+    color: var(--gray-900);
+    margin: 0 0 var(--spacing-1);
+}
+
+.itinerary-details-info p {
+    color: var(--gray-500);
+    margin: 0;
+    font-size: var(--font-size-sm);
+}
+
+.itinerary-days {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+}
+
+.itinerary-day {
+    background-color: var(--gray-50);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+    background-color: var(--primary-600);
+    color: white;
+}
+
+.day-number {
+    padding: var(--spacing-1) var(--spacing-3);
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.day-title {
+    font-weight: var(--font-weight-medium);
+}
+
+.day-activities {
+    padding: var(--spacing-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.day-activity {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-3);
+    background-color: white;
+    border-radius: var(--border-radius-md);
+    border-left: 3px solid var(--primary-400);
+}
+
+.activity-time {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--primary-600);
+    min-width: 50px;
+}
+
+.activity-title {
+    flex: 1;
+    color: var(--gray-700);
+}
+
+.activity-type {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+}
+
+.activity-type.hotel {
+    background-color: var(--primary-100);
+    color: var(--primary-600);
+}
+
+.activity-type.activity {
+    background-color: var(--secondary-100);
+    color: var(--secondary-600);
+}
+
+.activity-type.restaurant {
+    background-color: var(--warning-100);
+    color: var(--warning-600);
+}
+
+/* ========== MODAL CRIAR ROTEIRO ========== */
+.create-itinerary-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+}
+
+.country-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-2);
+}
+
+.country-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-4);
+    background-color: var(--gray-50);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.country-option:hover {
+    border-color: var(--primary-300);
+    background-color: var(--primary-50);
+}
+
+.country-option.selected {
+    border-color: var(--primary-500);
+    background-color: var(--primary-50);
+}
+
+.country-flag {
+    font-size: 2.5rem;
+}
+
+.country-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-700);
+    text-align: center;
+}
+
+/* ========== LOCAIS SUGERIDOS ========== */
+.suggested-places {
+    margin-top: var(--spacing-4);
+    padding: var(--spacing-4);
+    background-color: var(--gray-50);
+    border-radius: var(--border-radius-lg);
+    display: none;
+}
+
+.suggested-places.visible {
+    display: block;
+}
+
+.suggested-places-title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-3);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.suggested-places-title i {
+    color: var(--primary-500);
+}
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-3);
+}
+
+.place-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3);
+    background-color: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.place-item:hover {
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-sm);
+}
+
+.place-item.selected {
+    border-color: var(--primary-500);
+    background-color: var(--primary-50);
+}
+
+.place-item.selected .place-check {
+    opacity: 1;
+}
+
+.place-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-lg);
+    background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.place-info {
+    flex: 1;
+}
+
+.place-name {
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-800);
+    font-size: var(--font-size-sm);
+}
+
+.place-category {
+    font-size: var(--font-size-xs);
+    color: var(--gray-500);
+}
+
+.place-check {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--border-radius-full);
+    background-color: var(--success-500);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+/* ========== SELECTED PLACES SUMMARY ========== */
+.selected-places-summary {
+    margin-top: var(--spacing-4);
+    padding: var(--spacing-3) var(--spacing-4);
+    background-color: var(--primary-50);
+    border: 1px solid var(--primary-200);
+    border-radius: var(--border-radius-lg);
+    display: none;
+}
+
+.selected-places-summary.visible {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.selected-count {
+    font-size: var(--font-size-sm);
+    color: var(--primary-700);
+    font-weight: var(--font-weight-medium);
+}
+
+.clear-selection {
+    font-size: var(--font-size-sm);
+    color: var(--primary-600);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ========== RESPONSIVO ========== */
+@media (max-width: 768px) {
+    .itinerary-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        min-width: 100%;
+    }
+    
+    .itinerary-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-5);
+    }
+    
+    .country-selector {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+}
